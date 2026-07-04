@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="logosekolah.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Oakridge School Pillars</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .org-chart-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .org-level {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .org-level::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            width: 2px;
+            height: 20px;
+            background: #CBD5E0;
+            display: none;
+        }
+        
+        .org-level-1::after, .org-level-2::after, .org-level-3::after {
+            display: block;
+        }
+
+        .org-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .card-leader {
+            background: var(--white);
+            border-top: 5px solid var(--secondary);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+            max-width: 650px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            text-align: left;
+            transition: transform 0.2s ease;
+        }
+        
+        .card-leader:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+        }
+
+        .leader-img-area {
+            flex-shrink: 0;
+            width: 120px;
+            height: 150px;
+            background-color: #EDF2F7;
+            border: 2px dashed #CBD5E0;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .leader-img-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .leader-img-placeholder {
+            font-size: 11px;
+            color: #718096;
+            text-align: center;
+            font-weight: bold;
+            padding: 5px;
+        }
+
+        .leader-info-area {
+            flex-grow: 1;
+        }
+        
+        .leader-name {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        
+        .leader-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+        
+        .leader-desc {
+            font-size: 14px;
+            color: var(--text-dark);
+            line-height: 1.5;
+            text-align: justify;
+        }
+
+        @media (max-width: 768px) {
+            .org-split { grid-template-columns: 1fr; gap: 20px; }
+            .org-level::after { display: none !important; }
+            .card-leader { flex-direction: column; text-align: center; }
+            .leader-desc { text-align: center; }
+            .leader-img-area { width: 130px; height: 130px; border-radius: 50%; } /* Switch to circular view on mobile layout */
+        }
+
+        .media-section {
+            margin: 40px auto;
+            padding: 30px;
+            background: #F7FAFC;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            max-width: 800px;
+        }
+        .media-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .video-wrapper, .audio-wrapper {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #E2E8F0;
+        }
+        .media-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1A365D;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        video {
+            width: 100%;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        audio {
+            width: 100%;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="accessibility-bar">
+        <span>Accessibility Tools:</span>
+        <button onclick="toggleContrast()">High Contrast Mode</button>
+        <button onclick="toggleTextOnly()">Text-Only View</button>
+    </div>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px;">
+                <img src="logosekolah.png" alt="Oakridge Logo" style="height: 100px; width: 100px; object-fit: contain;">
+                <div>
+                    OAKRIDGE <span style="font-weight: 300; font-size: 15px;">PRIVATE SCHOOL</span>
+                </div>
+            </a>
+            <nav style="display: flex; align-items: center; gap: 15px;">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="aboutus.html" class="nav-link">About Us</a>
+                <a href="academics.html" class="nav-link">Academics</a>
+                <a href="admissions.html" class="nav-link">Admissions</a>
+                <a href="campuslife.html" class="nav-link">Campus Life</a>
+                <a href="news.html" class="nav-link">News & Events</a>
+                <a href="guestbook.html" class="nav-link">Guestbook</a>
+                <a href="attendance.html" class="btn-cta">Attendance Portal</a>
+                <a href="staffaccess.html" class="btn-cta">Staff Access</a>
+            </nav>
+        </div>
+    </header>
+
+    <main><class="content-container">
+        <p>Last updated on: <span id="current-date"></span></p>
+        <section class="section-heading">
+            <h2>Institutional Pillars & Background</h2>
+            <p>Founded under rigorous scholastic authority guidelines, Oakridge delivers full content tracking coverage ensuring historical precision and absolute credibility.</p>
+        </section>
+
+        <div class="values-grid">
+            <div class="value-card"><div class="value-letter">O</div><h3>Opportunities</h3><p>Providing custom multi-tier tracks for real-world vocational and scientific exploration pathways.</p></div>
+            <div class="value-card"><div class="value-letter">A</div><h3>Academic</h3><p>A rigorous secondary curriculum meticulously configured around globally recognized metrics.</p></div>
+            <div class="value-card"><div class="value-letter">K</div><h3>Knowledge</h3><p>Instilling conceptual intelligence theories, deep logical coding skills, and analytical foundations.</p></div>
+            <div class="value-card"><div class="value-letter">R</div><h3>Resilience</h3><p>Forming steadfast emotional and character traits required to solve modern operational problems.</p></div>
+            <div class="value-card"><div class="value-letter">I</div><h3>Integrity</h3><p>Enforcing supreme personal honor, ethical academic honesty codes, and corporate transparency rules.</p></div>
+            <div class="value-card"><div class="value-letter">D</div><h3>Diversity</h3><p>Welcoming multicultural talent pools, cognitive neuro-diversities, and inclusive global perspectives.</p></div>
+            <div class="value-card"><div class="value-letter">G</div><h3>Growth</h3><p>Sustaining systematic psychological development and expanding continuous technical capabilities.</p></div>
+            <div class="value-card"><div class="value-letter">E</div><h3>Excellence</h3><p>Unlocking elite performance capacities to stand at the top of national evaluation indexes.</p></div>
+        </div>
+
+        <hr style="border: 0; height: 1px; background: #E2E8F0; margin: 80px 0 50px 0;">
+
+        <section class="media-section">
+            <h3 style="color: #1A365D; border-bottom: 2px solid #CBD5E0; padding-bottom: 8px; margin-bottom: 15px;">📹 Institutional Multimedia Showcase</h3>
+            <p style="font-size: 14px; color: #718096;">Explore our corporate introduction video and listen to the official Oakridge Private School audio anthem below.</p>
+            
+            <div class="media-container">
+                <div class="video-wrapper">
+                    <div class="media-title">🎬 School Promotional & Virtual Campus Tour Video</div>
+                    <video controls poster="videosekolah.mp4">
+                        <source src="videosekolah.mp4" type="video/mp4">
+                    </video>
+                </div>
+
+                <div class="audio-wrapper">
+                    <div class="media-title">🎵 Oakridge Official School Anthem / Audio Briefing</div>
+                    <audio controls>
+                        <source src="lagusekolah.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-heading">
+            <h2>School Leadership Structure</h2>
+            <p>The highest management hierarchy level overseeing corporate governance and academic excellence at Oakridge Private School.</p>
+        </section>
+
+        <div class="org-chart-container">
+            
+            <div class="org-level org-level-1">
+                <div class="card-leader">
+                    <div class="leader-img-area">
+                        <img src="JonKellam.jpg" alt="Jon Kellam" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="leader-img-placeholder" style="display: none;">IMAGE SPACE<br>(120x150)</div>
+                    </div>
+                    <div class="leader-info-area">
+                        <div class="leader-name">Jon Kellam</div>
+                        <div class="leader-title">CEO of OAKRIDGE Private School</div>
+                        <p class="leader-desc"><strong>Role:</strong> The top tier leadership of the company or foundation that owns the school.<br><strong>Duties:</strong> Setting strategic direction, managing investments, large-scale facility development, and ensuring the overall financial stability of the private school.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="org-level org-level-1">
+                <div class="card-leader">
+                    <div class="leader-img-area">
+                        <img src="amirul.jpg" alt="Muhammad Amirul Hakimi" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="leader-img-placeholder" style="display: none;">IMAGE SPACE<br>(120x150)</div>
+                    </div>
+                    <div class="leader-info-area">
+                        <div class="leader-name">Muhammad Amirul Hakimi</div>
+                        <div class="leader-title">Board of Governors / Chairman (Malaysia Branch)</div>
+                        <p class="leader-desc"><strong>Role:</strong> Top executive leadership representing the governing board or school foundation ownership.<br><strong>Duties:</strong> Determining institutional policies, approving budgets, overseeing long-term growth plans, and maintaining corporate oversight.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="org-level org-level-2">
+                <div class="card-leader" style="border-top-color: var(--primary);">
+                    <div class="leader-img-area">
+                        <img src="nabilah.jpg" alt="Khairunnabilah" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="leader-img-placeholder" style="display: none;">IMAGE SPACE<br>(120x150)</div>
+                    </div>
+                    <div class="leader-info-area">
+                        <div class="leader-name">Khairunnabilah</div>
+                        <div class="leader-title">Chief Executive Officer (CEO) (Malaysia Branch)</div>
+                        <p class="leader-desc"><strong>Role:</strong> Head of the school's corporate business operations.<br><strong>Duties:</strong> Managing institutional marketing, admissions pipelines, human resources (HR), legal frameworks, as well as institutional funding and school fee management.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="org-level org-level-3">
+                <div class="card-leader">
+                    <div class="leader-img-area">
+                        <img src="adam.png" alt="Adam Haris" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="leader-img-placeholder" style="display: none;">IMAGE SPACE<br>(120x150)</div>
+                    </div>
+                    <div class="leader-info-area">
+                        <div class="leader-name">Adam Haris</div>
+                        <div class="leader-title">Head of School / Principal (Malaysia Branch)</div>
+                        <p class="leader-desc"><strong>Role:</strong> Top executive lead overseeing overall daily school operations and academic quality.<br><strong>Duties:</strong> Ensuring teaching standards align with international metrics, maintaining overall campus discipline, and driving stakeholder communications between the school and parents.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="org-split">
+                
+                <div class="card-leader" style="border-top-color: var(--text-muted); max-width: 520px;">
+                    <div class="leader-img-area">
+                        <img src="nurien.png" alt="Nurien Afrina" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="leader-img-placeholder" style="display: none;">IMAGE SPACE<br>(120x150)</div>
+                    </div>
+                    <div class="leader-info-area">
+                        <div class="leader-name">Nurien Afrina</div>
+                        <div class="leader-title">Head of Academics / Vice Principal (Malaysia Branch)</div>
+                        <p class="leader-desc"><strong>Role:</strong> Portfolio manager for educational syllybus, academic curriculum, and instructional delivery.<br><strong>Duties:</strong> Scheduling timetables, monitoring academic execution, organizing examinations, and mentoring newly onboarded faculty members.</p>
+                    </div>
+                </div>
+                
+                <div class="card-leader" style="border-top-color: var(--text-muted); max-width: 520px;">
+                    <div class="leader-img-area">
+                        <img src="nawwar.jpg" alt="Nawwar Asyikin" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                        <div class="leader-img-placeholder" style="display: none;">IMAGE SPACE<br>(120x150)</div>
+                    </div>
+                    <div class="leader-info-area">
+                        <div class="leader-name">Nawwar Asyikin</div>
+                        <div class="leader-title">Head of Student Affairs / Registrar (Malaysia Branch)</div>
+                        <p class="leader-desc"><strong>Role:</strong> Overseer of student welfare, co-curricular development, and enrollment data governance.<br><strong>Duties:</strong> Managing co-curricular activities, the house system, boarding welfare, and coordinating new student registry processes.</p>
+                    </div>
+                </div>
+                
+            </div>
+
+        </div>
+        <section class="contact-info-section" style="padding: 4rem 0; background-color: var(--light-bg, #f8f9fa);">
+    <div class="container">
+        <h2 style="color: var(--primary); text-align: center; margin-bottom: 3rem; font-size: 2.5rem; position: relative;">
+            Get In Touch
+        </h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; align-items: start;">
+            
+            <div style="background: #ffffff; padding: 2.5rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--secondary);">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem; font-size: 1.5rem;">Oakridge Campus</h3>
+                <p style="margin-bottom: 1.2rem; display: flex; align-items: center; gap: 10px;">
+                    <strong>📍 Address:</strong> 101 Oakridge Hill, Academic District 1
+                </p>
+                <p style="margin-bottom: 1.2rem; display: flex; align-items: center; gap: 10px;">
+                    <strong>📞 Phone:</strong> +603-5544-2000
+                </p>
+                <p style="margin-bottom: 1.2rem; display: flex; align-items: center; gap: 10px;">
+                    <strong>✉️ Email:</strong> <a href="mailto:info.oakridgeprivateschool@gmail.com" style="color: var(--primary); text-decoration: none; font-weight: bold;">info.oakridgeprivateschool@gmail.com</a>
+                </p>
+                <p style="margin-bottom: 1.2rem; display: flex; align-items: center; gap: 10px;">
+                    <strong>⏰ Hours:</strong> Mon - Fri: 7:30 AM - 4:30 PM
+                </p>
+                <p style="margin-bottom: 1.2rem; display: flex; align-items: center; gap: 10px;">
+                    <strong>Ministry of Education of Malaysia:</strong><a href="https://www.moe.gov.my/" style="color: var(--primary); text-decoration: none; font-weight: bold;">moe.gov.my</a>
+                </p>
+            </div>
+
+            <div style="background: #ffffff; padding: 2.5rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--primary);">
+                <h3 style="color: var(--primary); margin-bottom: 1.5rem; font-size: 1.5rem;">Department Directory</h3>
+                <ul style="list-style: none; padding: 0; margin: 0;">
+                    <li style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #eee;">
+                        <strong>Admissions Office:</strong><br>
+                        <a href="mailto:admissions@oakridge.edu" style="color: var(--secondary); text-decoration: none;">admissions@oakridge.edu.my</a>
+                    </li>
+                    <li style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #eee;">
+                        <strong>Administration & Finance:</strong><br>
+                        <a href="mailto:admin@oakridge.edu" style="color: var(--secondary); text-decoration: none;">admin@oakridge.edu.my</a> 
+                    </li>
+                    <li style="margin-bottom: 0;">
+                        <strong>Student Support Services:</strong><br>
+                        <a href="mailto:support@oakridge.edu" style="color: var(--secondary); text-decoration: none;">support@oakridge.edu.my</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Our Vision</h4>
+                <p>Empowering tomorrow's global leaders through robust academic pipelines and high moral integrity frameworks.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Our Mission</h4>
+                <p>To deliver a rigorous, technology-driven international curriculum that inspires critical thinking, instills core values of integrity and resilience, and unlocks the full potential of every student.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Registry</h4>
+                <p style="color: #A0AEC0; font-size: 14px; line-height: 1.8;">
+                    <strong>Authored By:</strong> Oakridge Private School<br>
+                    <strong>Campus Address:</strong> 101 Oakridge Hill, Academic District 1<br>
+                    <strong>Registrar Registry Email:</strong> admin@oakridge.edu.my<br>
+                    <strong>Phone Directory Line:</strong> +603-5544-2000
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 Oakridge Private School. Malaysia Branch. All Rights Reserved.</div>
+            <div>
+                <a href="academics.html" target="_blank" style="color: var(--secondary); text-decoration: none;">What Course We Provide</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleContrast() { document.body.classList.toggle('high-contrast'); }
+        function toggleTextOnly() {
+            document.querySelectorAll('img').forEach(img => img.style.display = (img.style.display === 'none') ? 'block' : 'none');
+        }
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString();
+    </script>
+</body>
+</html>

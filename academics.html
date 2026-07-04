@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="logosekolah.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academics | Oakridge Curriculum Panels</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .academic-layout {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 60px;
+            align-items: flex-start;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+        
+        .academic-layout:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .academic-text {
+            flex: 1;
+        }
+
+        .academic-image-zone {
+            flex-shrink: 0;
+            width: 350px;
+            height: 250px;
+            background-color: #EDF2F7;
+            border: 2px dashed #CBD5E0;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .academic-image-zone img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .img-placeholder {
+            font-size: 12px;
+            color: #718096;
+            text-align: center;
+            font-weight: bold;
+            padding: 10px;
+        }
+
+        .academic-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .academic-table th, .academic-table td {
+            border: 1px solid #E2E8F0;
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .academic-table th {
+            background-color: var(--primary);
+            color: var(--white);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .academic-table tr:nth-child(even) {
+            background-color: #F7FAFC;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 4px;
+            background: #E2E8F0;
+            color: #4A5568;
+        }
+
+        .badge-accent {
+            background: #FEEBC8;
+            color: #C05621;
+        }
+
+        @media (max-width: 900px) {
+            .academic-layout, .academic-layout:nth-child(even) {
+                flex-direction: column;
+            }
+            .academic-image-zone {
+                width: 100%;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="accessibility-bar">
+        <span>Accessibility Tools:</span>
+        <button onclick="toggleContrast()">High Contrast Mode</button>
+        <button onclick="toggleTextOnly()">Text-Only View</button>
+    </div>
+
+    <header>
+    <div class="nav-container">
+        <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px;">
+            <img src="logosekolah.png" alt="Oakridge Logo" style="height: 100px; width: 100px; object-fit: contain;">
+            
+            <div>
+                OAKRIDGE <span style="font-weight: 300; font-size: 15px;">PRIVATE SCHOOL</span>
+            </div>
+            <nav style="display: flex; align-items: center; gap: 15px;">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="aboutus.html" class="nav-link">About Us</a>
+                <a href="academics.html" class="nav-link">Academics</a>
+                <a href="admissions.html" class="nav-link">Admissions</a>
+                <a href="campuslife.html" class="nav-link">Campus Life</a>
+                <a href="news.html" class="nav-link">News & Events</a>
+                <a href="guestbook.html" class="nav-link">Guestbook</a>
+                <a href="attendance.html" class="btn-cta">Attendance Portal</a>
+                <a href="staffaccess.html" class="btn-cta">Staff Access</a>
+            </nav>
+        </div>
+    </header>
+
+    <main><class="content-container">
+        <p>Last updated on: <span id="current-date"></span></p>
+        <section class="section-heading">
+            <h2>Academic Framework & Policy Panels</h2>
+            <p>Explore the integrated curriculum structure, daily timetables, and transparent assessment ecosystem that define the elite educational standards at Oakridge.</p>
+        </section>
+
+        <div class="academic-layout">
+            <div class="academic-text">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">1. School Hours & Daily Schedule</h3>
+                <p style="margin-bottom: 15px;">We emphasize a highly structured approach to time management to ensure seamless continuity between core academic subjects, interactive sessions, and age-appropriate rest intervals.</p>
+                
+                <table class="academic-table">
+                    <thead>
+                        <tr>
+                            <th>Level</th>
+                            <th>Operating Hours</th>
+                            <th>Co-Curricular Activities</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Primary (Year 1 - 6)</strong></td>
+                            <td>8:00 AM – 3:30 PM</td>
+                            <td>Wednesday (3:45 PM – 4:45 PM)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Lower Secondary (Year 7 - 9)</strong></td>
+                            <td>8:00 AM – 4:00 PM</td>
+                            <td>Tuesday & Thursday (4:15 PM – 5:15 PM)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Upper Secondary (Year 10 - 11)</strong></td>
+                            <td>7:45 AM – 4:30 PM</td>
+                            <td>Tuesday & Thursday (4:45 PM – 5:45 PM)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="academic-image-zone">
+                <img src="schedule.jpg" alt="School Hours Schedule" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="img-placeholder" style="display: none;">IMAGE SPACE: SCHEDULE & TIMETABLE<br>(350x250)</div>
+            </div>
+        </div>
+
+        <div class="academic-layout">
+            <div class="academic-text">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">2. Assessment & Grading System</h3>
+                <p style="margin-bottom: 15px;">To ensure premium data quality and transparency for parents, Oakridge student evaluation metrics are comprehensively split between continuous tracking and formal examinations based on international Cambridge IGCSE grading standards.</p>
+                
+                <div style="display: flex; gap: 20px; margin-bottom: 15px; background: #F7FAFC; padding: 15px; border-radius: 8px;">
+                    <div><strong>40% Continuous Assessment:</strong> Coursework, Quizzes, Laboratory Assignments, & Project Presentations.</div>
+                    <div style="border-left: 2px solid #CBD5E0; padding-left: 20px;"><strong>60% Final Examination:</strong> End-of-Semester Written Examination Papers.</div>
+                </div>
+
+                <table class="academic-table">
+                    <thead>
+                        <tr>
+                            <th>Grade</th>
+                            <th>Percentage Score Range</th>
+                            <th>Performance Indicator</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><span class="badge badge-accent">A*</span></td><td>90% – 100%</td><td>Distinction / Highest Excellence</td></tr>
+                        <tr><td><span class="badge">A</span></td><td>80% – 89%</td><td>Excellent</td></tr>
+                        <tr><td><span class="badge">B</span></td><td>70% – 79%</td><td>Very Good</td></tr>
+                        <tr><td><span class="badge">C</span></td><td>60% – 69%</td><td>Good / Credit Pass</td></tr>
+                        <tr><td><span class="badge">D/E</span></td><td>50% – 59%</td><td>Satisfactory</td></tr>
+                        <tr><td><span class="badge" style="background:#FED7D7; color:#9B2C2C;">F</span></td><td>Below 50%</td><td>Ungraded / Failed to meet minimum grade</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="academic-image-zone">
+                <img src="grading.jpg" alt="Grading and Assessment" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="img-placeholder" style="display: none;">IMAGE SPACE: ASSESSMENT & GRADING<br>(350x250)</div>
+            </div>
+        </div>
+
+        <div class="academic-layout">
+            <div class="academic-text">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">3. Language Medium / Dual-Language Program</h3>
+                <p style="line-height: 1.6;">Demonstrating its distinct originality, Oakridge implements **100% English** as the primary medium of instruction for critical subjects such as *Mathematics, Additional Mathematics, Physics, Chemistry,* and *Biology*.</p>
+                <p style="line-height: 1.6; margin-top: 10px;">Nevertheless, students' global linguistic proficiency is enriched through an integrated dual-language program that mandates the selection of elective language subjects under the expert guidance of native speakers:</p>
+                <ul style="margin-left: 20px; margin-top: 10px; line-height: 1.8;">
+                    <li><strong>Mandarin Language (Elective Track):</strong> Oriented toward preparing for the HSK (Hanyu Shuiping Kaoshi) proficiency examinations.</li>
+                    <li><strong>Arabic Language (Elective Track):</strong> Focuses on literary linguistic comprehension and Middle Eastern corporate communication.</li>
+                </ul>
+            </div>
+            <div class="academic-image-zone">
+                <img src="language.jpg" alt="Dual Language Program" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="img-placeholder" style="display: none;">IMAGE SPACE: LANGUAGE INTERACTION<br>(350x250)</div>
+            </div>
+        </div>
+
+        <div class="academic-layout">
+            <div class="academic-text">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">4. Homework & Project Policy</h3>
+                <blockquote style="border-left: 4px solid var(--accent); padding-left: 15px; font-style: italic; color: var(--text-dark); margin: 15px 0;">
+                    "We prioritize project-based learning frameworks during school hours to proactively eliminate excessive homework stress at home."
+                </blockquote>
+                <p style="line-height: 1.6;">Our academic framework is thoughtfully engineered to preserve student mental health and well-being. We believe that tedious, repetitive tasks completed at home diminish curiosity. Consequently, our assignment structure is heavily optimized around **Project-Based Learning (PBL)**, where students systematically resolve challenges through collaborative group studio time at school.</p>
+            </div>
+            <div class="academic-image-zone">
+                <img src="homework.jpg" alt="Homework Policy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="img-placeholder" style="display: none;">IMAGE SPACE: PROJECT-BASED LEARNING<br>(350x250)</div>
+            </div>
+        </div>
+
+        <div class="academic-layout">
+            <div class="academic-text">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">5. Academic Calendar & Term Dates</h3>
+                <p style="margin-bottom: 15px;">Below is the designated scheduling framework for the official academic year. These term dates are recorded explicitly for annual educational planning reference.</p>
+                
+                <table class="academic-table">
+                    <thead>
+                        <tr>
+                            <th>Academic Term</th>
+                            <th>Duration / Date Range</th>
+                            <th>Key Milestones / Core Activities</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Term 1</strong></td>
+                            <td>05 January 2026 – 03 April 2026</td>
+                            <td>Orientation Week & Milestone Project 1</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Term 2</strong></td>
+                            <td>20 April 2026 – 24 July 2026</td>
+                            <td>Mid-Year Examination Framework Panels</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Term 3</strong></td>
+                            <td>17 August 2026 – 20 November 2026</td>
+                            <td>Final IGCSE Mock Exam & Central Award Ceremony</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="academic-image-zone">
+                <img src="calendar.jpg" alt="Academic Calendar Dates" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="img-placeholder" style="display: none;">IMAGE SPACE: ACADEMIC CALENDAR<br>(350x250)</div>
+            </div>
+        </div>
+
+        <div class="academic-layout">
+            <div class="academic-text">
+                <h3 style="color: var(--primary); margin-bottom: 10px;">6. Special Educational Needs (SEN) Support</h3>
+                <p style="line-height: 1.6; margin-bottom: 12px;">In close alignment with our digital accessibility tools (Contrast Toggles & Text-Only Views) featured across our web platforms, Oakridge is profoundly dedicated to sustaining inclusive physical and intellectual campus environments to help students navigating diverse learning styles.</p>
+                <p style="line-height: 1.6;">Our specialized SEN framework is led by credentialed educational psychologists who deploy structured interventions:</p>
+                <ul style="margin-left: 20px; margin-top: 10px; line-height: 1.8;">
+                    <li><strong>Remedial Intensive Circles:</strong> Highly intimate, small group or 1-to-1 coaching panels designed to reconstruct core foundation milestones in mathematics and literacy.</li>
+                    <li><strong>Academic Counseling & Accommodations:</strong> Strategic provisioning of adaptive, flexible examination timeframes for neurodivergent individuals (such as those with dyslexia or ADHD).</li>
+                </ul>
+            </div>
+            <div class="academic-image-zone">
+                <img src="support.jpg" alt="Special Educational Needs Support" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="img-placeholder" style="display: none;">IMAGE SPACE: INCLUSIVE SEN CLASS<br>(350x250)</div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Our Vision</h4>
+                <p>Empowering tomorrow's global leaders through robust academic pipelines and high moral integrity frameworks.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Our Mission</h4>
+                <p>To deliver a rigorous, technology-driven international curriculum that inspires critical thinking, instills core values of integrity and resilience, and unlocks the full potential of every student.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Registry</h4>
+                <p style="color: #A0AEC0; font-size: 14px; line-height: 1.8;">
+                    <strong>Authored By:</strong> Oakridge Private School<br>
+                    <strong>Campus Address:</strong> 101 Oakridge Hill, Academic District 1<br>
+                    <strong>Registrar Registry Email:</strong> admin@oakridge.edu.my<br>
+                    <strong>Phone Directory Line:</strong> +603-5544-2000
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 Oakridge Private School. Malaysia Branch. All Rights Reserved.</div>
+            <div>
+                <a href="https://www.nvaccess.org/" target="_blank" style="color: var(--secondary); text-decoration: none;">Download Accessibility Screen Reader Software Link</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleContrast() { document.body.classList.toggle('high-contrast'); }
+        function toggleTextOnly() {
+            document.querySelectorAll('img').forEach(img => img.style.display = (img.style.display === 'none') ? 'block' : 'none');
+        }
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString();
+    </script>
+</body>
+</html>

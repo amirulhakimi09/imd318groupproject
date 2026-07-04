@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="logosekolah.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oakridge Private School | Home Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="accessibility-bar" role="complementary" aria-label="Accessibility Bar">
+        <span>Accessibility Tools:</span>
+        <button onclick="toggleContrast()">High Contrast Mode</button>
+        <button onclick="toggleTextOnly()">Text-Only View</button>
+    </div>
+
+    <div id="welcomeModal" class="modal" role="dialog" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <h2 id="modalTitle">Admissions Intake Open!</h2>
+            <p id="modalDesc">Enrollment for the 2026/2027 academic session is now active. Book your private campus tour and enrollment assessment today.</p>
+            <button class="btn-cta" onclick="closeModal()">Explore Website</button>
+        </div>
+    </div>
+
+    <header>
+    <div class="nav-container">
+        <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px;">
+            <img src="logosekolah.png" alt="Oakridge Logo" style="height: 100px; width: 100px; object-fit: contain;">
+            
+            <div>
+                OAKRIDGE <span style="font-weight: 300; font-size: 15px;">PRIVATE SCHOOL</span>
+            </div>
+             <nav style="display: flex; align-items: center; gap: 15px;">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="aboutus.html" class="nav-link">About Us</a>
+                <a href="academics.html" class="nav-link">Academics</a>
+                <a href="admissions.html" class="nav-link">Admissions</a>
+                <a href="campuslife.html" class="nav-link">Campus Life</a>
+                <a href="news.html" class="nav-link">News & Events</a>
+                <a href="guestbook.html" class="nav-link">Guestbook</a>
+                <a href="attendance.html" class="btn-cta">Attendance Portal</a>
+                <a href="staffaccess.html" class="btn-cta">Staff Access</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <p>Last updated on: <span id="current-date"></span></p>
+        <section class="image-map-section" style="padding: 50px 20px; text-align: center;">
+            <h2>Welcome to Our Official Website</h2>
+            <p>Come and Join Us and Be part of our family</p>
+            
+            <img src="gambarkelas.png" alt="Classroom Interactive Map" usemap="#classroom-map" style="width: 100%; max-width: 900px; height: auto; border-radius: 15px; cursor: pointer;">
+
+            <map name="classroom-map">
+                <area shape="rect" coords="0,0,300,400" href="news.html" alt="Classroom Projects">
+                
+                <area shape="rect" coords="300,0,600,400" href="aboutus.html" alt="Meet Our Teachers">
+                
+                <area shape="rect" coords="600,0,900,400" href="academics.html" alt="Global Curriculum">
+            </map>
+            <h2>WHO WE ARE?</h2>
+            <p>Oakridge Private School is a private educational institution dedicated to providing high-quality education in a safe, supportive, and inclusive learning environment. The school is committed to nurturing students' academic excellence while encouraging creativity, critical thinking, leadership, and personal growth. Through a well-balanced curriculum, experienced educators, and modern learning facilities, Oakridge Private School aims to equip students with the knowledge, skills, and confidence needed to succeed in higher education and future careers. The school also emphasizes strong moral values, responsibility, respect, and lifelong learning to help students become well-rounded individuals and responsible members of society.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Our Vision</h4>
+                <p>Empowering tomorrow's global leaders through robust academic pipelines and high moral integrity frameworks.</p>
+                
+            </div>
+            <div class="footer-col">
+                <h4>Our Mission</h4>
+                <p>To deliver a rigorous, technology-driven international curriculum that inspires critical thinking, instills core values of integrity and resilience, and unlocks the full potential of every student.</p>
+                
+            </div>
+            <div class="footer-col">
+                <h4>Contact Registry</h4>
+                <p style="color: #A0AEC0; font-size: 14px; line-height: 1.8;">
+                    <strong>Authored By:</strong> IMD318 Group 3A<br>
+                    <strong>Campus Address:</strong> 101 Oakridge Hill, Academic District 1<br>
+                    <strong>Registrar Registry Email:</strong> admin@oakridge.edu.my<br>
+                    <strong>Phone Directory Line:</strong> +603-5544-2000
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 Oakridge Private School. Malaysia Branch. All Rights Reserved.</div>
+            <div>
+                <a href="aboutus.html" target="_blank" style="color: var(--secondary); text-decoration: none;">Get to Know Us More Deeper</a>
+            </div>
+            <div>
+                <a href="news.html" target="_blank" style="color: var(--secondary); text-decoration: none;">New Information</a>
+            </div>
+            <div>
+                <a href="campuslife.html" target="_blank" style="color: var(--secondary); text-decoration: none;">Campus Tour</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.onload = function() {
+            document.getElementById('welcomeModal').style.display = 'flex';
+        };
+        function closeModal() {
+            document.getElementById('welcomeModal').style.display = 'none';
+        }
+        function toggleContrast() {
+            document.body.classList.toggle('high-contrast');
+        }
+        function toggleTextOnly() {
+            document.querySelectorAll('img').forEach(img => {
+                img.style.display = (img.style.display === 'none') ? 'block' : 'none';
+            });
+            alert("Accessibility Status Notice: Image rendering toggled to plain layout strings.");
+        }
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString();
+    </script>
+</body>
+</html>

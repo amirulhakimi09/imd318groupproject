@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="logosekolah.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admissions | Oakridge Registration Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admission-grid-layout {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 60px;
+            align-items: center;
+            background: var(--white);
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+        .admission-grid-layout:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        .admission-text-block { flex: 1; }
+        
+        .admission-img-zone {
+            flex-shrink: 0;
+            width: 380px;
+            height: 280px;
+            background-color: #EDF2F7;
+            border: 2px dashed #CBD5E0;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .admission-img-zone img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .adm-placeholder {
+            font-size: 11px;
+            color: #718096;
+            text-align: center;
+            font-weight: bold;
+            padding: 10px;
+        }
+
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 10px 0;
+        }
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--primary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+        .timeline-step {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+            box-sizing: border-box;
+            text-align: right;
+        }
+        .timeline-step.left { left: 0; }
+        .timeline-step.right { left: 50%; text-align: left; }
+        .timeline-step::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            right: -8px;
+            background-color: var(--white);
+            border: 4px solid var(--accent);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .timeline-step.right::after { left: -8px; }
+        .timeline-content {
+            padding: 15px 20px;
+            background: #F7FAFC;
+            position: relative;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+        .timeline-step.right .timeline-content {
+            border-left: none;
+            border-right: 4px solid var(--accent);
+        }
+        .timeline-content h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 15px;
+        }
+        .timeline-content p { font-size: 13px; color: var(--text-dark); }
+
+        .doc-badge-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .doc-item {
+            background: #EDF2F7;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .doc-item::before {
+            content: "✓";
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .fee-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+        .fee-table th, .fee-table td {
+            border: 1px solid #E2E8F0;
+            padding: 10px 12px;
+        }
+        .fee-table th {
+            background: var(--primary);
+            color: var(--white);
+            text-transform: uppercase;
+            font-size: 11px;
+        }
+        .fee-table tr:nth-child(even) { background: #F7FAFC; }
+
+        @media (max-width: 768px) {
+            .admission-grid-layout, .admission-grid-layout:nth-child(even) { flex-direction: column; }
+            .admission-img-zone { width: 100%; height: 200px; }
+            .timeline-container::after { left: 31px; }
+            .timeline-step { width: 100%; padding-left: 70px; padding-right: 25px; text-align: left !important; }
+            .timeline-step.right { left: 0; }
+            .timeline-step::after { left: 23px; right: auto; }
+            .timeline-step.right::after { left: 23px; }
+            .timeline-step.right .timeline-content { border-right: none; border-left: 4px solid var(--accent); }
+            .doc-badge-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="accessibility-bar">
+        <span>Accessibility Tools:</span>
+        <button onclick="toggleContrast()">High Contrast Mode</button>
+        <button onclick="toggleTextOnly()">Text-Only View</button>
+    </div>
+
+    <header>
+    <div class="nav-container">
+        <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px;">
+            <img src="logosekolah.png" alt="Oakridge Logo" style="height: 100px; width: 100px; object-fit: contain;">
+            
+            <div>
+                OAKRIDGE <span style="font-weight: 300; font-size: 15px;">PRIVATE SCHOOL</span>
+            </div>
+             <nav style="display: flex; align-items: center; gap: 15px;">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="aboutus.html" class="nav-link">About Us</a>
+                <a href="academics.html" class="nav-link">Academics</a>
+                <a href="admissions.html" class="nav-link">Admissions</a>
+                <a href="campuslife.html" class="nav-link">Campus Life</a>
+                <a href="news.html" class="nav-link">News & Events</a>
+                <a href="guestbook.html" class="nav-link">Guestbook</a>
+                <a href="attendance.html" class="btn-cta">Attendance Portal</a>
+                <a href="staffaccess.html" class="btn-cta">Staff Access</a>
+            </nav>
+        </div>
+    </header>
+
+    <main><class="content-container">
+        <p>Last updated on: <span id="current-date"></span></p>
+        <div class="admission-grid-layout">
+            <div class="admission-text-block">
+                <h2 style="color: var(--primary); margin-bottom: 10px;">1. Admission Overview</h2>
+                <h3 style="color: var(--accent); font-size: 16px; margin-bottom: 12px;">Welcome to the Oakridge Registration Hub</h3>
+                <p style="line-height: 1.6; margin-bottom: 15px;">We are delighted by your interest in joining our global community. At Oakridge Private School, we are committed to providing a world-class educational ecosystem that blends bilingual academic excellence with sustainable character development.</p>
+                
+                <h4 style="margin-bottom: 5px; color: var(--primary);">Why Choose Oakridge Private School?</h4>
+                <p style="font-size: 14px; margin-bottom: 15px;">A high-performance curriculum, state-of-the-art modern digital campus facilities, and an inclusive ecosystem that supports the individual development of every student.</p>
+                
+                <div style="background: #F7FAFC; padding: 15px; border-radius: 8px; border-left: 4px solid var(--accent); font-size: 14px;">
+                    <strong>Intake Available:</strong> January Intake & September Intake (Every Year)<br>
+                    <strong>Age Requirements:</strong> Primary (Ages 7 – 12) | Secondary (Ages 13 – 17)
+                </div>
+            </div>
+            <div class="admission-img-zone">
+                <img src="logosekolah.png" alt="Admission Overview" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="adm-placeholder" style="display: none;">IMAGE SPACE: WELCOME & OVERVIEW<br>(380x280)</div>
+            </div>
+        </div>
+
+        <section class="section-heading" style="margin-top: 50px;">
+            <h2>2. Admission Process Timeline</h2>
+            <p>Please follow our 8 structured steps below to complete the enrollment process for new students.</p>
+        </section>
+
+        <div class="timeline-container">
+            <div class="timeline-step left">
+                <div class="timeline-content">
+                    <h4>Step 1: Submit Enquiry</h4>
+                    <p>Fill out our initial enquiry form digitally or contact our admissions office directly.</p>
+                </div>
+            </div>
+            <div class="timeline-step right">
+                <div class="timeline-content">
+                    <h4>Step 2: Complete Online Application</h4>
+                    <p>Complete the official application form entirely through our Student Intake Portal.</p>
+                </div>
+            </div>
+            <div class="timeline-step left">
+                <div class="timeline-content">
+                    <h4>Step 3: Upload Required Documents</h4>
+                    <p>Upload all official documentation (Birth Certificate, National ID, Academic Records) into the system.</p>
+                </div>
+            </div>
+            <div class="timeline-step right">
+                <div class="timeline-content">
+                    <h4>Step 4: Entrance Assessment</h4>
+                    <p>Students will sit for a specialized written placement assessment (English & Mathematics).</p>
+                </div>
+            </div>
+            <div class="timeline-step left">
+                <div class="timeline-content">
+                    <h4>Step 5: Interview (Student & Parent)</h4>
+                    <p>A brief face-to-face interview session with the principal panel to align goals and family support.</p>
+                </div>
+            </div>
+            <div class="timeline-step right">
+                <div class="timeline-content">
+                    <h4>Step 6: Offer Letter</h4>
+                    <p>An official Letter of Offer will be issued if the candidate successfully meets the eligibility criteria.</p>
+                </div>
+            </div>
+            <div class="timeline-step left">
+                <div class="timeline-content">
+                    <h4>Step 7: Fee Payment</h4>
+                    <p>Settlement of the registration fee, security deposit, and first term tuition fees to secure the placement.</p>
+                </div>
+            </div>
+            <div class="timeline-step right">
+                <div class="timeline-content">
+                    <h4>Step 8: Student Enrollment</h4>
+                    <p>New student orientation briefing, textbook collection, uniform fitting, and final class placement.</p>
+                </div>
+            </div>
+        </div>
+
+        <hr style="border: 0; height: 1px; background: #E2E8F0; margin: 60px 0;">
+
+        <div class="admission-grid-layout">
+            <div class="admission-text-block">
+                <h2 style="color: var(--primary); margin-bottom: 10px;">3. Entry Requirements</h2>
+                <p style="margin-bottom: 15px;">Admission to Oakridge is subject to compliance with the following core academic and administrative eligibility criteria:</p>
+                <ul style="margin-left: 20px; line-height: 1.8; font-size: 14px;">
+                    <li><strong>Minimum Age:</strong> Must be exactly 7 years old by January 1st for entry into Year 1 (Primary).</li>
+                    <li><strong>English Proficiency:</strong> Demonstrate baseline communication, reading, and writing skills in the English language.</li>
+                    <li><strong>Previous Academic Results:</strong> Submit past report cards or assessment transcripts from the student's previous school.</li>
+                    <li><strong>Placement Test:</strong> Mandatory for all transferring students to properly benchmark core subject competencies.</li>
+                </ul>
+
+                <h2 style="color: var(--primary); margin-top: 25px; margin-bottom: 10px;">4. Assessment Information</h2>
+                <ul style="margin-left: 20px; line-height: 1.8; font-size: 14px;">
+                    <li><strong>English Test:</strong> Evaluation includes reading comprehension, vocabulary, and a short essay writing task.</li>
+                    <li><strong>Mathematics Test:</strong> Measures numerical logic, word problem-solving skills, and age-appropriate basic algebra.</li>
+                    <li><strong>Interview Session:</strong> A 15-minute interactive face-to-face evaluation with both the student and parents.</li>
+                    <li><strong>Assessment Duration:</strong> Total estimated completion time for the written exam is approximately 2 hours.</li>
+                    <li><strong>Result Timeline:</strong> Definitive grade and placement details will be disclosed within 5 working days following exam completion.</li>
+                </ul>
+            </div>
+            
+        </div>
+
+        <div class="admission-grid-layout">
+            <div class="admission-img-zone">
+                <img src="required.jpg" alt="Required Documents Checklists" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <div class="adm-placeholder" style="display: none;">IMAGE SPACE: DOCUMENT CHECKLISTS<br>(380x280)</div>
+            </div>
+            <div class="admission-text-block">
+                <h2 style="color: var(--primary); margin-bottom: 10px;">5. Required Documents Checklist</h2>
+                <p>Please prepare certified digital copies of the following documents before beginning your application upload:</p>
+                
+                <div class="doc-badge-list">
+                    <div class="doc-item">Birth Certificate</div>
+                    <div class="doc-item">Passport / MyKid / Student ID Card</div>
+                    <div class="doc-item">Passport-sized Photo (Blue/White Background)</div>
+                    <div class="doc-item">Previous School Reports (Past 2 Years)</div>
+                    <div class="doc-item">School Leaving Certificate</div>
+                    <div class="doc-item">Parent IC / Passport Copy</div>
+                    <div class="doc-item">Immunization / Medical Record Log</div>
+                    <div class="doc-item">Visa Documentation (For International Students Only)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="admission-grid-layout">
+            <div class="admission-text-block">
+                <h2 style="color: var(--primary); margin-bottom: 10px;">6. School Fees Framework</h2>
+                <p>Tuition fees at Oakridge are structures transparently to guarantee high-value educational resources and utilities:</p>
+                
+                <table class="fee-table">
+                    <thead>
+                        <tr>
+                            <th>Fee Category</th>
+                            <th>Primary Structure (Annual/Per Term)</th>
+                            <th>Secondary Structure (Annual/Per Term)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><strong>Registration Fee</strong></td><td>RM 500 (One-time fee)</td><td>RM 500 (One-time fee)</td></tr>
+                        <tr><td><strong>Admission Fee</strong></td><td>RM 1,000 (One-time fee)</td><td>RM 1,200 (One-time fee)</td></tr>
+                        <tr><td><strong>Tuition Fee</strong></td><td>RM 3,500 / Term</td><td>RM 4,800 / Term</td></tr>
+                        <tr><td><strong>Deposit</strong></td><td>RM 3,500 (Refundable)</td><td>RM 4,800 (Refundable)</td></tr>
+                        <tr><td><strong>Uniform Fee</strong></td><td>RM 250 / Set</td><td>RM 280 / Set</td></tr>
+                        <tr><td><strong>Book Fee</strong></td><td>RM 400 / Year</td><td>RM 600 / Year</td></tr>
+                        <tr><td><strong>Transport Fee (Optional)</strong></td><td>Based on Route Zone</td><td>Based on Route Zone</td></tr>
+                        <tr><td><strong>Meal Plan (Optional)</strong></td><td>RM 300 / Month</td><td>RM 350 / Month</td></tr>
+                    </tbody>
+                </table>
+
+                <h2 style="color: var(--primary); margin-top: 25px; margin-bottom: 10px;">7. Scholarships & Discounts</h2>
+                <p style="margin-bottom: 10px;">We believe in honoring outstanding individual talent and supporting healthy family infrastructures:</p>
+                <ul style="margin-left: 20px; line-height: 1.8; font-size: 14px;">
+                    <li><strong>Academic Scholarship:</strong> Up to a 50% fee deduction for students demonstrating exceptional scores in mid-year evaluations.</li>
+                    <li><strong>Sports Scholarship:</strong> Special assistance designated for athletes representing state or national tiers.</li>
+                    <li><strong>Sibling Discount:</strong> A 10% tuition fee deduction for the second child, and 15% for the third child onwards enrolled concurrently.</li>
+                    <li><strong>Early Bird Discount:</strong> A RM300 cash rebate for complete registrations finalized 3 months prior to term launch.</li>
+                </ul>
+            </div>
+            
+        </div>
+        <hr style="border: 0; height: 1px; background: #E2E8F0; margin: 60px 0;">
+
+        <div class="admission-grid-layout" id="registration-form-section">
+            <div class="admission-text-block">
+                <h2 style="color: var(--primary); margin-bottom: 10px;">8. Online Registration Form</h2>
+                <p style="margin-bottom: 20px;">Complete the form below to submit initial digital student enrollment records directly to the staff verification dashboard.</p>
+                
+                <form id="studentRegForm" onsubmit="saveRegistrationData(event)" style="display: flex; flex-direction: column; gap: 15px;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <label style="font-size: 13px; font-weight: bold; color: var(--primary); display: block; margin-bottom: 5px;">Student Full Name *</label>
+                            <input type="text" id="studentName" required placeholder="e.g. AHMAD BIN ALI" style="width: 100%; padding: 10px; border: 1px solid #CBD5E0; border-radius: 6px;">
+                        </div>
+                        <div>
+                            <label style="font-size: 13px; font-weight: bold; color: var(--primary); display: block; margin-bottom: 5px;">Preferred Intake *</label>
+                            <select id="intake" required style="width: 100%; padding: 10px; border: 1px solid #CBD5E0; border-radius: 6px; background: white;">
+                                <option value="">-- Select Intake --</option>
+                                <option value="January 2026">January 2026</option>
+                                <option value="September 2026">September 2026</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div>
+                            <label style="font-size: 13px; font-weight: bold; color: var(--primary); display: block; margin-bottom: 5px;">Applying Level *</label>
+                            <select id="level" required style="width: 100%; padding: 10px; border: 1px solid #CBD5E0; border-radius: 6px; background: white;">
+                                <option value="">-- Select Level --</option>
+                                <option value="Primary (Year 1-6)">Primary (Year 1-6)</option>
+                                <option value="Secondary (Year 7-11)">Secondary (Year 7-11)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 13px; font-weight: bold; color: var(--primary); display: block; margin-bottom: 5px;">Parent / Guardian Contact *</label>
+                            <input type="tel" id="parentContact" required placeholder="e.g. 0123456789" style="width: 100%; padding: 10px; border: 1px solid #CBD5E0; border-radius: 6px;">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label style="font-size: 13px; font-weight: bold; color: var(--primary); display: block; margin-bottom: 5px;">Parent Email Address *</label>
+                        <input type="email" id="parentEmail" required placeholder="e.g. parent@email.com" style="width: 100%; padding: 10px; border: 1px solid #CBD5E0; border-radius: 6px;">
+                    </div>
+
+                    <div style="margin-top: 10px;">
+                        <button type="submit" class="btn-cta" style="width: 100%; padding: 12px; font-weight: bold; border: none; cursor: pointer;">
+                            Submit Registration Details
+                        </button>
+                    </div>
+                </form>
+
+                <div id="successMessage" style="display: none; margin-top: 15px; padding: 15px; background: #C6F6D5; color: #22543D; border-left: 4px solid #38A169; border-radius: 6px; font-weight: 600;">
+                    ✓ Submission Successful! This student registration entry has been linked seamlessly to the staff database review portal (staffaccess.html).
+                </div>
+            </div>
+            
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Our Vision</h4>
+                <p>Empowering tomorrow's global leaders through robust academic pipelines and high moral integrity frameworks.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Our Mission</h4>
+                <p>To deliver a rigorous, technology-driven international curriculum that inspires critical thinking, instills core values of integrity and resilience, and unlocks the full potential of every student.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contact Registry</h4>
+                <p style="color: #A0AEC0; font-size: 14px; line-height: 1.8;">
+                    <strong>Authored By:</strong> Oakridge Private School<br>
+                    <strong>Campus Address:</strong> 101 Oakridge Hill, Academic District 1<br>
+                    <strong>Registrar Registry Email:</strong> admin@oakridge.edu.my<br>
+                    <strong>Phone Directory Line:</strong> +603-5544-2000
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 Oakridge Private School. Malaysia Branch. All Rights Reserved.</div>
+            <div>
+                <a href="https://www.nvaccess.org/" target="_blank" style="color: var(--secondary); text-decoration: none;">Download Accessibility Screen Reader Software Link</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function saveRegistrationData(event) {
+            event.preventDefault(); // Prevents default instant form refresh submission
+            
+            const name = document.getElementById('studentName').value;
+            const intake = document.getElementById('intake').value;
+            const level = document.getElementById('level').value;
+            const contact = document.getElementById('parentContact').value;
+            const email = document.getElementById('parentEmail').value;
+            const dateSubmitted = new Date().toLocaleDateString('en-GB');
+
+            const newStudent = { name, intake, level, contact, email, dateSubmitted };
+
+            let studentList = JSON.parse(localStorage.getItem('registeredStudents')) || [];
+            
+            studentList.push(newStudent);
+
+            localStorage.setItem('registeredStudents', JSON.stringify(studentList));
+
+            document.getElementById('studentRegForm').reset();
+            document.getElementById('successMessage').style.display = 'block';
+
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+        }
+        function toggleContrast() { document.body.classList.toggle('high-contrast'); }
+        function toggleTextOnly() {
+            document.querySelectorAll('img').forEach(img => img.style.display = (img.style.display === 'none') ? 'block' : 'none');
+        }
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString();
+    </script>
+</body>
+</html>

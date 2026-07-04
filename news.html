@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="logosekolah.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News & Events | Oakridge Media Center</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .news-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+            border-bottom: 4px solid var(--primary);
+            transition: transform 0.2s ease;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+        }
+
+        .news-img-area {
+            width: 100%;
+            height: 200px;
+            background-color: #EDF2F7;
+            border-bottom: 1px solid #E2E8F0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .news-img-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 20px;
+        }
+
+        .news-date {
+            font-size: 12px;
+            color: var(--accent);
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .news-title {
+            font-size: 16px;
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .events-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0 60px 0;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .events-table th, .events-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #E2E8F0;
+        }
+
+        .events-table th {
+            background-color: var(--primary);
+            color: white;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .events-table tr:hover {
+            background-color: #F7FAFC;
+        }
+
+        .achievement-row {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+            background: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.01);
+        }
+
+        .achievement-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .achieve-img-zone {
+            flex-shrink: 0;
+            width: 280px;
+            height: 180px;
+            background-color: #EDF2F7;
+            border: 2px dashed #CBD5E0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .achieve-img-zone img, .fame-img-zone img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .achieve-text { flex: 1; }
+
+        .fame-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .fame-card {
+            background: #FFFDF9; /* Premium soft cream color */
+            border: 1px solid #FEFCBF;
+            border-top: 4px solid var(--accent);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        .fame-img-zone {
+            width: 110px;
+            height: 140px;
+            background-color: #EDF2F7;
+            border: 2px dashed #CBD5E0;
+            border-radius: 6px;
+            margin: 0 auto 15px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .placeholder-text {
+            font-size: 10px;
+            color: #718096;
+            font-weight: bold;
+            padding: 5px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .achievement-row, .achievement-row:nth-child(even) { flex-direction: column; text-align: center; }
+            .achieve-img-zone { width: 100%; height: 180px; }
+            .events-table th, .events-table td { padding: 10px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="accessibility-bar">
+        <span>Accessibility Tools:</span>
+        <button onclick="toggleContrast()">High Contrast Mode</button>
+        <button onclick="toggleTextOnly()">Text-Only View</button>
+    </div>
+
+    <header>
+    <div class="nav-container">
+        <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px;">
+            <img src="logosekolah.png" alt="Oakridge Logo" style="height: 100px; width: 100px; object-fit: contain;">
+            
+            <div>
+                OAKRIDGE <span style="font-weight: 300; font-size: 15px;">PRIVATE SCHOOL</span>
+            </div>
+            <nav>
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="aboutus.html" class="nav-link">About Us</a>
+                <a href="academics.html" class="nav-link">Academics</a>
+                <a href="admissions.html" class="nav-link">Admissions</a>
+                <a href="campuslife.html" class="nav-link">Campus Life</a>
+                <a href="news.html" class="nav-link">News & Events</a>
+                <a href="guestbook.html" class="nav-link">Guestbook</a>
+                <a href="attendance.html" class="btn-cta">Attendance Portal</a>
+                <a href="staffaccess.html" class="btn-cta">Staff Access</a>
+            </nav>
+        </div>
+    </header>
+
+    <main><class="content-container">
+        <p>Last updated on: <span id="current-date"></span></p>
+        <section class="section-heading">
+            <h2>Latest School News Update</h2>
+            <p>Follow official news reports and broadcasting bulletins of co-curricular activities and weekly achievements at Oakridge Campus.</p>
+        </section>
+
+        <div class="news-grid">
+            <div class="news-card">
+                <div class="news-img-area">
+                    <img src="news1.jpg" alt="Digital Campus Launch" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="placeholder-text" style="display: none;">IMAGE SPACE: NEWS 1<br>(350x200)</div>
+                </div>
+                <div class="news-content">
+                    <div class="news-date">15 June 2026</div>
+                    <h3 class="news-title">Upgrading Smart Coding Studio & Campus ICT Facilities</h3>
+                    <p style="font-size: 14px; color: var(--text-dark); line-height: 1.5;">Oakridge launches a next-generation programming laboratory fully integrated with AI devices to support the computer science syllabus.</p>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-img-area">
+                    <img src="news2.jpg" alt="Cambridge Accreditation" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="placeholder-text" style="display: none;">IMAGE SPACE: NEWS 2<br>(350x200)</div>
+                </div>
+                <div class="news-content">
+                    <div class="news-date">28 May 2026</div>
+                    <h3 class="news-title">Full Accreditation Standards Recognition for Cambridge IGCSE</h3>
+                    <p style="font-size: 14px; color: var(--text-dark); line-height: 1.5;">The international assessment board confirms that Oakridge has passed the premium audit grade for the delivery of bilingual academic assessment papers.</p>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="news-img-area">
+                    <img src="news3.jpg" alt="Sports Day Highlights" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="placeholder-text" style="display: none;">IMAGE SPACE: NEWS 3<br>(350x200)</div>
+                </div>
+                <div class="news-content">
+                    <div class="news-date">10 May 2026</div>
+                    <h3 class="news-title">Annual Sports Championship at Oakridge Sports Houses Stage</h3>
+                    <p style="font-size: 14px; color: var(--text-dark); line-height: 1.5;">The central gymnasium witnessed fierce competition between Cheetah and Falcon Sports Houses in breaking the school's 100-meter sprint record.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="section-heading">
+            <h2>Upcoming Institutional Events Calendar</h2>
+            <p>Schedule of upcoming official events, examination weeks, and parental engagement sessions taking place in the near future.</p>
+        </section>
+
+        <table class="events-table">
+            <thead>
+                <tr>
+                    <th>Event Date</th>
+                    <th>Event Title & Description</th>
+                    <th>Target Audience</th>
+                    <th>Location Venue</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>08 July 2026</strong></td>
+                    <td><strong>Parent-Teacher Consultation Session</strong><br><span style="font-size: 13px; color:#718096;">Discussion session for the first-semester academic performance report card with class teachers.</span></td>
+                    <td>Parents & Guardians</td>
+                    <td>Central Auditorium Hall</td>
+                </tr>
+                <tr>
+                    <td><strong>22 August 2026</strong></td>
+                    <td><strong>STEM Innovations Exhibition Day</strong><br><span style="font-size: 13px; color:#718096;">Exhibition of science inventions, robotics, and cognitive project presentations by secondary students.</span></td>
+                    <td>All Students & Public</td>
+                    <td>Grand Gymnasium Studio</td>
+                </tr>
+                <tr>
+                    <td><strong>14 September 2026</strong></td>
+                    <td><strong>International Cultural Exchange Week</strong><br><span style="font-size: 13px; color:#718096;">Multicultural awareness week in conjunction with the September student intake.</span></td>
+                    <td>All Campus Community</td>
+                    <td>Oakridge Courtyard Square</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <section class="section-heading">
+            <h2>Our Historical Institutional Achievements</h2>
+            <p>A look back at the string of elite successes achieved by the Oakridge delegation at regional and national levels.</p>
+        </section>
+
+        <div>
+            <div class="achievement-row">
+                <div class="achieve-img-zone">
+                    <img src="sijilrobotic.png" alt="Robotics Championship" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="placeholder-text" style="display: none;">IMAGE SPACE: ACHIEVEMENT 1<br>(280x180)</div>
+                </div>
+                <div class="achieve-text">
+                    <h3 style="color: var(--primary); margin-bottom: 5px;">🏆 Gold Medalist - National Youth Robotics Olympiad 2026</h3>
+                    <p style="font-size: 12px; color: var(--accent); font-weight: bold; margin-bottom: 10px;">Achievement Date: April 2026</p>
+                    <p style="line-height: 1.6; color: var(--text-dark);">The school robotics innovation team, represented by Year 10 students, successfully defeated 45 other private schools with their disaster-rescue drone programming invention.</p>
+                </div>
+            </div>
+
+            <div class="achievement-row">
+                <div class="achieve-img-zone">
+                    <img src="sijildebate.png" alt="Debate Competition" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="placeholder-text" style="display: none;">IMAGE SPACE: ACHIEVEMENT 2<br>(280x180)</div>
+                </div>
+                <div class="achieve-text">
+                    <h3 style="color: var(--primary); margin-bottom: 5px;">🏆 Champion - Inter-School English Debate Championship</h3>
+                    <p style="font-size: 12px; color: var(--accent); font-weight: bold; margin-bottom: 10px;">Achievement Date: March 2026</p>
+                    <p style="line-height: 1.6; color: var(--text-dark);">The Oakridge debate delegation successfully defended their overall champion title through the debate motion titled "AI Systems and the Future of Global Information Management Ethics".</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="section-heading" style="margin-top: 60px;">
+            <h2>Oakridge Hall of Fame</h2>
+            <p>The highest hall of honor to immortalize the golden contributions, integrity, and outstanding performance of exceptional students and educators.</p>
+        </section>
+
+        <div class="fame-grid">
+            <div class="fame-card">
+                <div class="fame-img-zone">
+                    <img src="student1.jpg" alt="Student Hall of Fame" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="placeholder-text" style="display: none;">IMAGE SPACE<br>(110x140)</div>
+                </div>
+                <h4 style="color: var(--primary); margin-bottom: 2px; text-transform:uppercase;">Daniel Iskandar</h4>
+                <p style="font-size: 12px; color: var(--accent); font-weight: bold; margin-bottom: 10px;">Best Academic Student 2025</p>
+                <p style="font-size: 13px; color: var(--text-dark); line-height: 1.4;">Achieved a perfect score of 9A* in the full mock examination panel for Cambridge Secondary.</p>
+            </div>
+
+            <div class="fame-card">
+                <div class="fame-img-zone">
+                    <img src="student2.jpg" alt="Sports Hall of Fame" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="placeholder-text" style="display: none;">IMAGE SPACE<br>(110x140)</div>
+                </div>
+                <h4 style="color: var(--primary); margin-bottom: 2px; text-transform:uppercase;">Sarah Lin</h4>
+                <p style="font-size: 12px; color: var(--accent); font-weight: bold; margin-bottom: 10px;">Sportsgirl of the Year</p>
+                <p style="font-size: 13px; color: var(--text-dark); line-height: 1.4;">Contributed 3 gold medals in backstroke swimming events at the MSSM School Sports Council Championship.</p>
+            </div>
+
+            <div class="fame-card">
+                <div class="fame-img-zone">
+                    <img src="madam1.jpg" alt="Teacher Hall of Fame" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <div class="placeholder-text" style="display: none;">IMAGE SPACE<br>(110x140)</div>
+                </div>
+                <h4 style="color: var(--primary); margin-bottom: 2px; text-transform:uppercase;">Madam Maria</h4>
+                <p style="font-size: 12px; color: var(--accent); font-weight: bold; margin-bottom: 10px;">Inspirational Educator Award</p>
+                <p style="font-size: 13px; color: var(--text-dark); line-height: 1.4;">Pioneer of project-based learning (PBL) innovation techniques for international biology subjects.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Our Vision</h4>
+                <p>Empowering tomorrow's global leaders through robust academic pipelines and high moral integrity frameworks.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Our Mission</h4>
+                <p>To deliver a rigorous, technology-driven international curriculum that inspires critical thinking, instills core values of integrity and resilience, and unlocks the full potential of every student.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Contact Registry</h4>
+                <p style="color: #A0AEC0; font-size: 14px; line-height: 1.8;">
+                    <strong>Authored By:</strong> Oakridge Private School<br>
+                    <strong>Campus Address:</strong> 101 Oakridge Hill, Academic District 1<br>
+                    <strong>Registrar Registry Email:</strong> admin@oakridge.edu.my<br>
+                    <strong>Phone Directory Line:</strong> +603-5544-2000
+                </p>
+            </div>
+        </div>
+           
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 Oakridge Private School. Malaysia Branch. All Rights Reserved.</div>
+            <div>
+                <a href="https://www.nvaccess.org/" target="_blank" style="color: var(--secondary); text-decoration: none;">Download Accessibility Screen Reader Software Link</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleContrast() { document.body.classList.toggle('high-contrast'); }
+        function toggleTextOnly() {
+            document.querySelectorAll('img').forEach(img => img.style.display = (img.style.display === 'none') ? 'block' : 'none');
+        }
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString();
+    </script>
+</body>
+</html>

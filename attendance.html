@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="logosekolah.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oakridge Student Attendance Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .portal-log-container {
+            margin-top: 40px;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border-top: 4px solid #1A365D;
+        }
+        .log-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .log-table th, .log-table td {
+            border: 1px solid #E2E8F0;
+            padding: 10px 12px;
+            text-align: left;
+        }
+        .log-table th {
+            background-color: #1A365D;
+            color: #ffffff;
+        }
+        .log-table tr:nth-child(even) {
+            background-color: #F7FAFC;
+        }
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #CBD5E0;
+            border-radius: 5px;
+            font-size: 14px;
+            background-color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="accessibility-bar">
+        <span>Accessibility Tools:</span>
+        <button onclick="toggleContrast()">High Contrast Mode</button>
+        <button onclick="toggleTextOnly()">Text-Only View</button>
+    </div>
+
+   <div class="nav-container">
+        <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px;">
+            <img src="logosekolah.png" alt="Oakridge Logo" style="height: 100px; width: 100px; object-fit: contain;">
+            
+            <div>
+                OAKRIDGE <span style="font-weight: 300; font-size: 15px;">PRIVATE SCHOOL</span>
+            </div>
+            </a>
+            <nav style="display: flex; align-items: center; gap: 15px;">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="aboutus.html" class="nav-link">About Us</a>
+                <a href="academics.html" class="nav-link">Academics</a>
+                <a href="admissions.html" class="nav-link">Admissions</a>
+                <a href="campuslife.html" class="nav-link">Campus Life</a>
+                <a href="news.html" class="nav-link">News & Events</a>
+                <a href="guestbook.html" class="nav-link">Guestbook</a>
+                <a href="attendance.html" class="btn-cta">Attendance Portal</a>
+                <a href="staffaccess.html" class="btn-cta">Staff Access</a>
+            </nav>
+        </div>
+    </header>
+
+    <main><class="content-container">
+        <p>Last updated on: <span id="current-date"></span></p>
+        <section class="section-heading">
+            <h2>Daily Student Attendance Registry</h2>
+            <p>Please enter your student verification details below to log your daily session attendance into the centralized database system.</p>
+        </section>
+
+        <div class="form-container" style="border-top: 5px solid #1A365D;">
+            <form onsubmit="submitStudentAttendance(event)">
+                <div class="form-group">
+                    <label>Student Full Name</label>
+                    <input type="text" id="studentName" placeholder="Enter Full Name" required>
+                </div>
+                <div class="form-group">
+                    <label>Student ID / UID Key</label>
+                    <input type="text" id="studentUID" placeholder="e.g. OK-2026-X99" required>
+                </div>
+                <div class="form-group">
+                    <label>Class / Academic Level</label>
+                    <input type="text" id="studentClass" placeholder="e.g. Grade 10 / Form 4 Alpha" required>
+                </div>
+                <div class="form-group">
+                    <label>Attendance Status Selection</label>
+                    <select id="attendanceStatus" required>
+                        <option value="🟢 Present">🟢 Present / Hadir</option>
+                        <option value="🟡 Late">🟡 Late / Lewat</option>
+                        <option value="🔴 Absent (Excused)">🔴 Absent / Tidak Hadir (Bersebab)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-cta" style="width: 100%; background-color: #1A365D;">Submit Daily Attendance</button>
+            </form>
+        </div>
+
+        <div id="portalDashboardArea"></div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Our Vision</h4>
+                <p>Empowering tomorrow's global leaders through robust academic pipelines and high moral integrity frameworks.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Our Mission</h4>
+                <p>To deliver a rigorous, technology-driven international curriculum that inspires critical thinking, instills core values of integrity and resilience, and unlocks the full potential of every student.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Registry</h4>
+                <p style="color: #A0AEC0; font-size: 14px; line-height: 1.8;">
+                    <strong>Authored By:</strong> IMD318 Group 3A<br>
+                    <strong>Campus Address:</strong> 101 Oakridge Hill, Academic District 1<br>
+                    <strong>Registrar Registry Email:</strong> admin@oakridge.edu.my<br>
+                    <strong>Phone Directory Line:</strong> +603-5544-2000
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 Oakridge Private School. UiTM Course Project Matrix Assessment. All Rights Reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        function submitStudentAttendance(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('studentName').value.trim();
+            const uid = document.getElementById('studentUID').value.trim();
+            const sClass = document.getElementById('studentClass').value.trim();
+            const status = document.getElementById('attendanceStatus').value;
+            const currentTimestamp = new Date().toLocaleString();
+
+            const newAttendance = {
+                timestamp: currentTimestamp,
+                studentName: name,
+                studentUID: uid,
+                studentClass: sClass,
+                status: status
+            };
+
+            let attendanceList = JSON.parse(localStorage.getItem('student_attendance')) || [];
+            attendanceList.push(newAttendance);
+            localStorage.setItem('student_attendance', JSON.stringify(attendanceList));
+
+            alert("Success! Your daily attendance has been recorded and synced to the Central Database.");
+
+            const dashboardArea = document.getElementById('portalDashboardArea');
+            dashboardArea.innerHTML = `
+                <div class="portal-log-container">
+                    <h3 style="color: #2D3748; margin-bottom: 5px;">✅ Attendance Confirmation Receipt</h3>
+                    <p style="font-size: 14px; color: #4A5568;">
+                        <strong>Student Name:</strong> ${name}<br>
+                        <strong>ID / UID:</strong> ${uid}<br>
+                        <strong>Class/Level:</strong> ${sClass}<br>
+                        <strong>Logged Status:</strong> ${status}<br>
+                        <strong>Time Submitted:</strong> ${currentTimestamp}
+                    </p>
+                </div>
+            `;
+            
+            event.target.reset();
+        }
+
+        function toggleContrast() { document.body.classList.toggle('high-contrast'); }
+        function toggleTextOnly() {
+            document.querySelectorAll('img').forEach(img => img.style.display = (img.style.display === 'none') ? 'block' : 'none');
+        }
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString();
+    </script>
+</body>
+</html>

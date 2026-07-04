@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/x-icon" href="logosekolah.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guestbook | Visitor Inquiries</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="accessibility-bar">
+        <span>Accessibility Tools:</span>
+        <button onclick="toggleContrast()">High Contrast Mode</button>
+        <button onclick="toggleTextOnly()">Text-Only View</button>
+    </div>
+
+    <header>
+    <div class="nav-container">
+        <a href="index.html" class="logo" style="display: flex; align-items: center; gap: 10px;">
+            <img src="logosekolah.png" alt="Oakridge Logo" style="height: 100px; width: 100px; object-fit: contain;">
+            
+            <div>
+                OAKRIDGE <span style="font-weight: 300; font-size: 15px;">PRIVATE SCHOOL</span>
+            </div>
+             <nav style="display: flex; align-items: center; gap: 15px;">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="aboutus.html" class="nav-link">About Us</a>
+                <a href="academics.html" class="nav-link">Academics</a>
+                <a href="admissions.html" class="nav-link">Admissions</a>
+                <a href="campuslife.html" class="nav-link">Campus Life</a>
+                <a href="news.html" class="nav-link">News & Events</a>
+                <a href="guestbook.html" class="nav-link">Guestbook</a>
+                <a href="attendance.html" class="btn-cta">Attendance Portal</a>
+                <a href="staffaccess.html" class="btn-cta">Staff Access</a>
+            </nav>
+        </div>
+    </header>
+
+    <main><class="content-container">
+        <p>Last updated on: <span id="current-date"></span></p>
+        <section class="section-heading">
+            <h2>Public Interactive Guestbook Ledger</h2>
+            <p>Please log your physical campus inspection remarks or general academic program questions using our verified form below.</p>
+        </section>
+
+        <div class="form-container">
+            <form id="guestbookRegistryForm" onsubmit="executeFormValidation(event)">
+                <div class="form-group">
+                    <label for="visitorName">Full Legal Name *</label>
+                    <input type="text" id="visitorName" placeholder="Enter your full name..." required>
+                </div>
+                <div class="form-group">
+                    <label for="visitorEmail">Verified Electronic Mailing Address *</label>
+                    <input type="email" id="visitorEmail" placeholder="name@domain.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="visitorMessage">Your Public Remarks / Query Text *</label>
+                    <textarea id="visitorMessage" rows="5" placeholder="Write your message here..." required></textarea>
+                </div>
+                <button type="submit" class="btn-cta" style="width: 100%;">Authorize Ledger Post</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Our Vision</h4>
+                <p>Empowering tomorrow's global leaders through robust academic pipelines and high moral integrity frameworks.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Our Mission</h4>
+                <p>Providing pristine educational environments combining state-of-the-art facilities with classic instructional wisdom.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Registry</h4>
+                <p style="color: #A0AEC0; font-size: 14px; line-height: 1.8;">
+                    <strong>Authored By:</strong> Oakridge Private School<br>
+                    <strong>Campus Address:</strong> 101 Oakridge Hill, Academic District 1<br>
+                    <strong>Registrar Registry Email:</strong> admin@oakridge.edu.my<br>
+                    <strong>Phone Directory Line:</strong> +603-5544-2000
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>&copy; 2026 Oakridge Private School. Malaysia Branch. All Rights Reserved.</div>
+            <div>
+                <a href="https://www.nvaccess.org/" target="_blank" style="color: var(--secondary); text-decoration: none;">Download Accessibility Screen Reader Software Link</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function executeFormValidation(event) {
+            event.preventDefault();
+            const name = document.getElementById('visitorName').value.trim();
+            const email = document.getElementById('visitorEmail').value.trim();
+            const message = document.getElementById('visitorMessage').value.trim();
+
+            if(!name || !email || !message) { 
+                alert("Error: Fields cannot be empty."); 
+                return; 
+            }
+
+            const newRecord = { 
+                timestamp: new Date().toLocaleString(), 
+                name: name, 
+                email: email, 
+                message: message 
+            };
+
+            let db = JSON.parse(localStorage.getItem('oakridge_guestbook')) || [];
+            db.push(newRecord);
+            localStorage.setItem('oakridge_guestbook', JSON.stringify(db));
+
+            alert("Guestbook entry captured and recorded securely!");
+            document.getElementById('guestbookRegistryForm').reset();
+        }
+
+        function toggleContrast() { document.body.classList.toggle('high-contrast'); }
+        function toggleTextOnly() {
+            document.querySelectorAll('img').forEach(img => img.style.display = (img.style.display === 'none') ? 'block' : 'none');
+        }
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString();
+    </script>
+</body>
+</html>
